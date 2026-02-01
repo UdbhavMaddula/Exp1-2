@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 1.2.2 - Product Filter</title>
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --light-blue: #bfdbfe;
+            --bg-gray: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-gray);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #111;
+        }
+
+        .filter-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            font-size: 20px;
+        }
+
+        select {
+            padding: 10px 15px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 250px;
+            cursor: pointer;
+        }
+
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns as per image */
+            gap: 20px;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .card .price {
+            font-size: 20px;
+            color: #4b5563;
+            margin: 10px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            color: white;
+            font-size: 14px;
+            text-transform: lowercase;
+        }
+
+        .electronics { background-color: var(--primary-blue); }
+        .clothing { background-color: var(--light-blue); }
+        @media (max-width: 600px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Product Filter</h1>
+
+    <div class="filter-container">
+        <label>Filter by:</label>
+        <select id="categoryFilter">
+            <option value="all">All Products</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+        </select>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+        </div>
+
+    <script>
+        
+        const products = [
+            { name: "Wireless Headphones", price: 129.99, category: "electronics" },
+            { name: "Cotton T-Shirt", price: 24.99, category: "clothing" },
+            { name: "Bluetooth Speaker", price: 89.99, category: "electronics" },
+            { name: "Denim Jeans", price: 59.99, category: "clothing" }
+        ];
+
+        const grid = document.getElementById('productGrid');
+        const filterDropdown = document.getElementById('categoryFilter');
+
+        
+        function displayProducts(filter) {
+            grid.innerHTML = ""; 
+
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h2>${product.name}</h2>
+                    <div class="price">$${product.price}</div>
+                    <div class="badge ${product.category}">${product.category}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        
+        filterDropdown.addEventListener('change', (e) => {
+            displayProducts(e.target.value);
+        });
+
+        
+        displayProducts('all');
+    </script>
+</body>
+</html>
